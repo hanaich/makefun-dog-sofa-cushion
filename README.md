@@ -23,6 +23,20 @@ words needed: *it was already like that when I got here.*
   expressive face and body language
 - No text anywhere in the image
 
+### Composition & comedy notes
+
+The dog anchors the centre-right of the frame, upright like a portrait
+sitter, while the two torn cushions form a diagonal of evidence running
+from the sofa seat down to the rug — the eye travels culprit, crime
+scene, culprit again. White stuffing is the visual thread tying them
+together: it bursts from both cushions, drifts through the air, and
+lands on the dog itself as a wig, a nose tuft, and specks on chest,
+paws and tail, so the denial collapses from every angle. The teal sofa
+against the amber dog and lamplight keeps the silhouette readable at
+thumbnail size, and the cozy, orderly room (books, mug, lamp) makes the
+chaos funnier by contrast: everything else behaved, only the cushions
+and the dog did not.
+
 ## Run
 
 ```bash
@@ -32,7 +46,8 @@ python3 main.py
 This copies the bundled `entry.png` to `/output/entry.png` (falling back to
 a local `output/` directory when `/output` is unavailable), after asserting
 the image is a 1024×1024 PNG of at most 1 MiB and that the output copy is
-byte-identical to the source.
+byte-identical to the source. The run is deterministic: repeated runs
+produce the identical file and print the same SHA-256 digest.
 
 ## Files
 

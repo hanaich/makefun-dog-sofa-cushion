@@ -3,6 +3,13 @@
 
 Copies the bundled original 1024x1024 entry.png to /output/entry.png
 (falling back to a local output/ directory when /output is unavailable).
+
+The comedy is pure denial-versus-evidence: a golden retriever sits
+upright and dignified, chin raised, wearing a full wig of cushion
+stuffing, while two torn teal cushions spill fluff across the sofa,
+rug and air. The guilty side-eye sells the lie; the stuffing on its
+nose, chest, paws and tail refutes it. This script changes none of
+that -- it only validates and copies the artwork byte for byte.
 """
 import hashlib
 import shutil
@@ -22,6 +29,8 @@ def png_dimensions(data: bytes) -> tuple[int, int]:
 def main() -> None:
     source = Path(__file__).resolve().parent / "entry.png"
     assert source.is_file(), f"missing bundled image: {source}"
+    # Validate before copying so a corrupted or swapped artwork fails
+    # loudly here instead of silently producing a wrong /output image.
     data = source.read_bytes()
     assert 0 < len(data) <= 1024 * 1024, f"entry.png must be <=1MiB, got {len(data)}"
     assert data[:8] == b"\x89PNG\r\n\x1a\n", "entry.png is not a PNG"
